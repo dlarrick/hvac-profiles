@@ -24,5 +24,8 @@ jobs:
       - name: Validate all producer profiles
         run: python scripts/validate_profiles.py
 
+      - name: Validate Advisor skills manifest
+        run: python scripts/validate_advisor.py
+
       - name: Test static site & index generation
         run: python scripts/build_site.py --output /tmp/hvac-profiles-site

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "equipment_profile_builder",
+      "title": "Equipment Profile Builder",
+      "description": "Research authoritative NEEP/AHRI/submittal data to build a schema-valid v1 HVAC producer profile, install it locally in HVAC Fusion, and format a PR for hvac-profiles.",
+      "integrations": [
+        "hvac_fusion",
+        "pre_install"
+      ],
+      "file": "equipment_profile_builder.md"
+    }
+  ]
+}
