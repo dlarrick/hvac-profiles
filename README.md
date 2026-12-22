@@ -12,11 +12,14 @@ This repository decouples real-world HVAC equipment performance curves (heat pum
 
 ## Published Endpoints
 
-Validated profiles and the generated index are published via GitHub Pages on every merge to `main`:
+Validated profiles, JSON Schema, and hosted Advisor skills are published via GitHub Pages on every merge to `main`:
 
 * **Base URL:** `https://dlarrick.github.io/hvac-profiles/v1/`
-* **Index (table JSON):** `https://dlarrick.github.io/hvac-profiles/v1/index.json`
+* **Profile Index (table JSON):** `https://dlarrick.github.io/hvac-profiles/v1/index.json`
 * **Profile JSON:** `https://dlarrick.github.io/hvac-profiles/v1/producers/<manufacturer>/<model>.json`
+* **Producer JSON Schema (v1):** `https://dlarrick.github.io/hvac-profiles/schema/v1/producer.schema.json`
+* **Advisor Skills Index (v1):** `https://dlarrick.github.io/hvac-profiles/advisor/v1/index.json`
+* **Advisor Skill Markdown:** `https://dlarrick.github.io/hvac-profiles/advisor/v1/skills/<skill_id>.md`
 
 ## Directory Layout
 
@@ -25,12 +28,16 @@ hvac-profiles/
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── workflows/               # Schema validation & GitHub Pages publishing
+├── advisor/                     # Hosted Advisor skills & manifest
+│   ├── manifest.json
+│   └── skills/
+│       └── <skill_id>.md
 ├── producers/                   # Equipment profiles organized by manufacturer slug
 │   └── <manufacturer>/
 │       └── <model>.json
 ├── schema/                      # JSON Schema definitions (v1)
-├── scripts/                     # Profile validator and static site/index builder
-├── tests/                       # Unit tests for validator and site builder
+├── scripts/                     # Profile/advisor validators and static site builder
+├── tests/                       # Unit tests for validators and site builder
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
