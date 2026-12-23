@@ -57,7 +57,7 @@ Walk through only the equipment types actually present in the snapshot (and skip
 
 #### D. Non-Condensing & Steam Boilers (`atmospheric_boiler`, `steam_boiler`)
 - Skip Subsection E (condensing hydraulics do not apply to non-condensing or steam boilers); confirm only producer type (`atmospheric_boiler` vs. `steam_boiler`), fuel type, rated AFUE (`resolved_afue`), and nameplate DOE heating output `nominal_btu` (homeowners often quote input BTU—check whether the nameplate value is input or DOE heating capacity).
-- **Shared zones:** Confirm matching `zone_id` and `primary` / `secondary` roles wherever multiple Spaces sit on one physical boiler loop (almost always true for whole-house steam boilers). Note that steam systems have long piping warm-up lag and radiator coast-up (leave `thermal_mass` on the `1–5` integer scale at `3`–`4` initially and refine empirically in `fusion_physics_calibration`).
+- **Shared zones:** Confirm matching `zone_id` and `primary` / `secondary` roles wherever multiple Spaces sit on one physical boiler loop (almost always true for whole-house steam boilers). Note that steam systems have long piping warm-up lag and radiator coast-up (leave `thermal_mass` on the `1.0–5.0` decimal scale at `3`–`4` initially and refine empirically in `fusion_physics_calibration`).
 
 #### E. Modulating Condensing Boiler Hydraulics (`modulating_boiler` Only)
 Condensing-efficiency modeling (`reset_mode`, `primary_flow_gpm`, zone `design_gpm`, `hydronic_elements`) applies specifically to **modulating condensing boilers**. Because Home Assistant rarely exposes hydronic hardware details, walk through these interactively and leave defaults untouched for anything unknown.
