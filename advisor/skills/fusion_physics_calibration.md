@@ -17,7 +17,7 @@ Understanding the exact separation of roles prevents parameter cross-talk:
    - `1.0 BTU/(hr·sqft)` represents fixed baseline internal gains (appliances, lighting, occupants).
 2. **Thermal Capacitance (BTU/°F):**
    $$\text{thermal\_capacitance} = \text{volume\_cuft} \times 0.018 \times \text{mass\_multiplier}(\text{thermal\_mass}) \times \max(1.0,\ \text{load\_factor})$$
-   - `mass_multiplier` by integer `thermal_mass` (`1–5`): `1 → 6`, `2 → 10`, `3 → 14`, `4 → 28`, `5 → 48`.
+   - `mass_multiplier` by `thermal_mass` (`1.0–5.0`, supports decimals with piecewise-linear interpolation between anchors): `1 → 6`, `2 → 10`, `3 → 14`, `4 → 28`, `5 → 48`.
    - `thermal_mass` changes coast-down and warm-up speed **without** changing steady-state BTU/hr.
    - **`load_factor` (`0.2`–`3.0`, default `1.0`)** scales gross heat loss; when `> 1.0` it **also** scales thermal capacitance upward (modeling a lower floor losing heat into and warming an open stairwell/foyer), while `< 1.0` reduces loss for sheltered upper/interior zones without shrinking their own structural mass.
 3. **Modeled Recovery Rate (`modeled_recovery_rates` in snapshot):**
@@ -52,7 +52,7 @@ Calibrate in this order so steady-state loss is anchored before tuning thermal i
 #### Step C — Coast-Down & Warm-Up Slopes (`thermal_mass`)
 - Identify clean overnight idle coast-down windows (`hvac_action: idle` or `off`, stable outdoor temp) and clean morning warm-up ramps from `hvac_fusion__get_state_history`.
 - Compare observed warm-up slopes (`°F/hr`) against `modeled_recovery_rates` (`rate_f_per_hr`) in the snapshot (and verify coast-down time constant $\tau \approx \text{thermal\_capacitance} / (\text{UA}_{\text{space}} \times \text{load\_factor})$, where $\text{UA}_{\text{space}} = \text{ua\_factor}(\text{envelope\_score}) \times \text{floor\_area\_sqft} \times (\text{ceiling\_height\_ft} / 9.0)$ in `BTU/(hr·°F)`).
-- Because steady-state UA is already anchored by Steps A–B, adjust integer `thermal_mass` (`1–5`) until modeled recovery and coast-down speeds align with observation.
+- Because steady-state UA is already anchored by Steps A–B, adjust `thermal_mass` (`1.0–5.0`, using decimal precision such as `3.5` when needed) until modeled recovery and coast-down speeds align with observation.
 - If a modulating boiler's modeled recovery rate still diverges sharply on a single zone, revisit `hydronic_elements` / `design_gpm` or `demand_ramp_*` (see `fusion_commissioning_and_sensors`).
 
 ### 3. Confirm, Apply & Record Provenance
