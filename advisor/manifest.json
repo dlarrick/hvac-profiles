@@ -32,14 +32,36 @@
       "file": "fusion_physics_calibration.md"
     },
     {
-      "id": "fusion_schedule_efficiency_audit",
-      "title": "HVAC Fusion 7-Day Schedule & Efficiency Audit",
-      "description": "Audit and optimize 7-day native Home Assistant heating/cooling schedules and review monthly dual-fuel savings using heat-pump part-load, boiler condensing, and thermal-mass physics.",
+      "id": "schedule_efficiency_audit",
+      "title": "7-Day Schedule & Efficiency Audit",
+      "description": "Audit and optimize 7-day native Home Assistant heating/cooling schedules across HVAC Fusion and/or HVAC Butler, keeping tractable plant-physics and metered-cost findings cleanly separated from refutable observed-behavior hypotheses and Almanac constraints.",
       "integrations": [
-        "hvac_fusion"
+        "hvac_fusion",
+        "hvac_butler"
       ],
       "min_fusion_version": "0.3.0",
-      "file": "fusion_schedule_efficiency_audit.md"
+      "min_butler_version": "0.4.0",
+      "file": "schedule_efficiency_audit.md"
+    },
+    {
+      "id": "butler_house_tour",
+      "title": "HVAC Butler House Tour & Onboarding",
+      "description": "Guided onboarding or post-hardware-change re-tour that interviews the homeowner, discovers trackers/sensors/weather/calendars, populates the House Almanac and lean Butler Notebook, and schedules the next check-in.",
+      "integrations": [
+        "hvac_butler"
+      ],
+      "min_butler_version": "0.4.0",
+      "file": "butler_house_tour.md"
+    },
+    {
+      "id": "butler_habit_and_tuneup_review",
+      "title": "HVAC Butler Habit, Telemetry & Seasonal Tune-Up",
+      "description": "Audit entity/sensor health (missing, renamed, stale, or newly added), presence history, journal/briefing logs, and rolling prompt/tool telemetry; enforce Notebook vs. Almanac vs. Calendar storage hygiene; swap seasonal Notebook guidance; and schedule the next seasonal check-in.",
+      "integrations": [
+        "hvac_butler"
+      ],
+      "min_butler_version": "0.4.0",
+      "file": "butler_habit_and_tuneup_review.md"
     }
   ]
 }
